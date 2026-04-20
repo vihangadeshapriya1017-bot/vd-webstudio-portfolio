@@ -1,65 +1,87 @@
-import Image from "next/image";
+import type { Metadata } from "next";
+import { BackgroundMist } from "@/components/BackgroundMist";
+import { ContactSection } from "@/components/ContactSection";
+import { GetStartedSection } from "@/components/GetStartedSection";
+import { MarqueeStrip } from "@/components/MarqueeStrip";
+import { OurServicesSection } from "@/components/OurServicesSection";
+import { SectionReveal } from "@/components/SectionReveal";
+import { SeoSchema } from "@/components/SeoSchema";
+import { WorkShowcase } from "@/components/WorkShowcase";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteHero } from "@/components/SiteHero";
+import { WhatsAppFab } from "@/components/WhatsAppFab";
+import { createPageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = createPageMetadata({
+  title: "Home",
+  description: site.description,
+  path: "/",
+});
 
 export default function Home() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    serviceType: "WebDesignService",
+    name: site.name,
+    description: site.description,
+    url: site.siteUrl,
+    email: site.email,
+    telephone: site.whatsappDisplay,
+    logo: `${site.siteUrl}${site.logoSrc}`,
+    sameAs: [site.tgFashionUrl],
+    areaServed: "Worldwide",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "VD WEBSTUDIO Services",
+      itemListElement: [
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Business websites" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "E-commerce development" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Portfolio websites" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Web application development" } },
+      ],
+    },
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      <SeoSchema data={jsonLd} />
+      <div
+        className="pointer-events-none fixed inset-0 overflow-hidden"
+        aria-hidden
+      >
+        <div className="absolute -left-[25%] top-[-15%] h-[min(55vh,520px)] w-[min(55vh,520px)] rounded-full bg-cyan-500/[0.08] blur-[100px]" />
+        <div className="absolute -right-[20%] top-[25%] h-[min(45vh,440px)] w-[min(45vh,440px)] rounded-full bg-violet-500/[0.06] blur-[90px]" />
+        <div className="absolute bottom-[-10%] left-[20%] h-[min(40vh,380px)] w-[min(40vh,380px)] rounded-full bg-cyan-400/[0.06] blur-[80px]" />
+      </div>
+      <BackgroundMist />
+      <div className="relative z-10 min-h-screen">
+        <SiteHeader />
+        <main id="main-content">
+          <SectionReveal>
+            <SiteHero />
+          </SectionReveal>
+          <SectionReveal delay={0.02}>
+            <MarqueeStrip />
+          </SectionReveal>
+          <SectionReveal delay={0.03}>
+            <WorkShowcase />
+          </SectionReveal>
+          <SectionReveal delay={0.04}>
+            <OurServicesSection />
+          </SectionReveal>
+          <SectionReveal delay={0.05}>
+            <ContactSection />
+          </SectionReveal>
+          <SectionReveal delay={0.06}>
+            <GetStartedSection />
+          </SectionReveal>
+        </main>
+        <SiteFooter />
+        <WhatsAppFab />
+      </div>
+    </>
   );
 }
